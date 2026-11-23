@@ -65,7 +65,7 @@ import { vouchers } from '../../lib/voucherCatalog';
       $('#v-title').textContent = order.title || '';
       $('#v-amount').textContent = `${huf.format(order.amount || 0)} Ft`;
       $('#v-code').textContent = order.code || '';
-      $('#v-expires').textContent = order.expiresOn ? `${date(order.expiresOn)}-ig` : '';
+      $('#v-expires').textContent = order.expiresOn ? `${date(order.expiresOn).replace(/\.$/, '')}-ig` : '';
       if (order.recipientName) { $('#v-recipient').textContent = order.recipientName; $('#v-recipient-row').hidden = false; }
       state.hidden = true; $('#voucher').hidden = false;
     }
