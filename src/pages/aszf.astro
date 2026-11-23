@@ -1,0 +1,74 @@
+---
+import Layout from '../layouts/Layout.astro';
+// VÁZLAT – élesítés előtt jogász vagy könyvelő nézze át (különösen: számlázás, elállás, lejárat, maradványérték).
+---
+<Layout title="Általános Szerződési Feltételek | Hovorka-Miskolczi Kinga" description="Az ajándékutalványok online vásárlásának feltételei.">
+  <section class="py-16 md:py-24 bg-cream-100 min-h-screen">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-white rounded-2xl p-8 sm:p-12 border border-cream-200/60 shadow-[0_15px_50px_rgba(20,15,10,0.04)]">
+        <h1 class="font-serif-lux text-4xl sm:text-5xl font-light text-charcoal-800 mb-2 tracking-tight">Általános Szerződési Feltételek</h1>
+        <p class="text-xs text-charcoal-600 mb-8">Ajándékutalványok online vásárlására · Hatályos: 2026. … napjától · Verzió: utalvany-v1</p>
+
+        <div class="text-sm sm:text-base text-charcoal-700/80 font-light leading-relaxed space-y-8">
+          <div>
+            <h2 class="font-serif-lux text-2xl font-bold text-charcoal-900 mb-4">1. A szolgáltató (eladó) adatai</h2>
+            <ul class="space-y-2 list-disc list-inside">
+              <li><strong>Név:</strong> Hovorka-Miskolczi Kinga Melinda egyéni vállalkozó</li>
+              <li><strong>Székhely:</strong> 6726 Szeged, Barcsay Károly utca 7. A ép. 1.</li>
+              <li><strong>A szolgáltatások teljesítésének helye:</strong> Szeged, Felső Tisza part 31–34.</li>
+              <li><strong>Nyilvántartási szám:</strong> 55177708 · <strong>Adószám:</strong> 56523133-1-26</li>
+              <li><strong>E-mail:</strong> hmiskolczi@gmail.com · <strong>Telefon:</strong> +36 30 709 4370</li>
+              <li><strong>Tárhelyszolgáltató:</strong> Vercel Inc. (az adatai az <a href="/impresszum" class="underline">Impresszumban</a>)</li>
+            </ul>
+          </div>
+
+          <div>
+            <h2 class="font-serif-lux text-2xl font-bold text-charcoal-900 mb-4">2. A feltételek tárgya</h2>
+            <p>Jelen feltételek a kingamiskolczi.com weboldalon megvásárolható ajándékutalványokra (a továbbiakban: utalvány) vonatkoznak. Az utalvány a rajta megjelölt szolgáltatás (sminktetoválás, sminktanfolyam) igénybevételére, illetve értékutalvány esetén a megjelölt összeg erejéig a felsorolt szolgáltatások igénybevételére jogosít. A szerződés nyelve magyar; a szerződést nem iktatjuk, utólag a rendelés visszaigazolása és a számla alapján hozzáférhető.</p>
+          </div>
+
+          <div>
+            <h2 class="font-serif-lux text-2xl font-bold text-charcoal-900 mb-4">3. A rendelés menete</h2>
+            <ol class="space-y-2 list-decimal list-inside">
+              <li>Az Ajándékutalvány oldalon kiválasztja az utalványt, és (nem kötelezően) megadja a megajándékozott nevét és egy rövid üzenetet.</li>
+              <li>Az ÁSZF és az adatkezelési tájékoztató elfogadása után a „Megrendelés fizetési kötelezettséggel” gombbal a Stripe biztonságos fizetőoldalára jut, ahol megadja a számlázási adatait és fizet. A fizetés elküldése előtt az adatok bármikor javíthatók, a folyamat a fizetőoldal elhagyásával megszakítható.</li>
+              <li>A szerződés a sikeres fizetéssel jön létre. Ezt követően a weboldalon azonnal megjelenik a sorszámos utalvány, amely kinyomtatható vagy elmenthető.</li>
+            </ol>
+          </div>
+
+          <div>
+            <h2 class="font-serif-lux text-2xl font-bold text-charcoal-900 mb-4">4. Árak és fizetés</h2>
+            <p>Az árak forintban értendők, és a teljes fizetendő összeget tartalmazzák. Fizetni bankkártyával (illetve Apple Pay, Google Pay) lehet a Stripe Payments Europe Ltd. szolgáltatásán keresztül. A kártyaadatokat a szolgáltató nem látja és nem tárolja. A vásárlásról számlát állítunk ki, amelyet e-mailben küldünk meg.</p>
+          </div>
+
+          <div>
+            <h2 class="font-serif-lux text-2xl font-bold text-charcoal-900 mb-4">5. Az utalvány érvényessége és beváltása</h2>
+            <ul class="space-y-2 list-disc list-inside">
+              <li>Az utalvány a vásárlás napjától számított, az utalványon feltüntetett ideig (6, illetve a 100 órás sminktanfolyamnál 12 hónapig) érvényes. A lejárat pontos dátuma a vásárlás után megjelenik.</li>
+              <li>A beváltáshoz időpontot kell egyeztetni a +36 30 709 4370 telefonszámon, a sorszám megadásával. Az utalványt a szolgáltatás igénybevételekor be kell mutatni (nyomtatva vagy telefonon).</li>
+              <li>Az utalvány egyszer váltható be. Az utalvány bemutatóra szól, átruházható; az utalványt elsőként bemutató személy jogosult a beváltására.</li>
+              <li>Értékutalvány esetén, ha a választott szolgáltatás ára magasabb, a különbözetet a helyszínen kell kiegyenlíteni. Ha alacsonyabb, a fennmaradó érték … <em>[a szolgáltató döntése szerint: nem téríthető vissza / következő alkalommal felhasználható]</em>.</li>
+              <li>Az utalvány készpénzre nem váltható. Elvesztéséért, ellopásáért a szolgáltató nem felel; a sorszám ismeretében a szolgáltató ellenőrzi az utalvány érvényességét.</li>
+              <li>A sminktetoválás előtt egészségügyi szűrés történik. Ha az ügyfél egészségi állapota miatt a kezelés nem végezhető el, az utalvány … <em>[a szolgáltató döntése szerint: más szolgáltatásra váltható / más személy használhatja fel]</em>.</li>
+            </ul>
+          </div>
+
+          <div>
+            <h2 class="font-serif-lux text-2xl font-bold text-charcoal-900 mb-4">6. Elállási jog</h2>
+            <p>A fogyasztónak minősülő vásárló a szerződés megkötésétől számított 14 napon belül indokolás nélkül elállhat a vásárlástól, feltéve, hogy az utalványt még nem váltották be. Az elállási szándékot e-mailben (hmiskolczi@gmail.com) kell jelezni, a sorszám megadásával. Elállás esetén a szolgáltató legkésőbb 14 napon belül visszatéríti a teljes vételárat ugyanazon a fizetési módon, és az utalvány érvényét veszti.</p>
+          </div>
+
+          <div>
+            <h2 class="font-serif-lux text-2xl font-bold text-charcoal-900 mb-4">7. Panaszkezelés és jogorvoslat</h2>
+            <p>Panaszát a fenti elérhetőségeken jelezheti; azt 30 napon belül írásban megválaszoljuk. Fogyasztói jogvita esetén a lakóhelye szerint illetékes békéltető testülethez (Szegeden: Csongrád-Csanád Vármegyei Békéltető Testület) fordulhat, illetve bírósághoz fordulhat.</p>
+          </div>
+
+          <div>
+            <h2 class="font-serif-lux text-2xl font-bold text-charcoal-900 mb-4">8. Adatkezelés</h2>
+            <p>A rendeléssel kapcsolatos adatkezelést az <a href="/adatvedelem" class="underline">adatkezelési tájékoztató</a> tartalmazza.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

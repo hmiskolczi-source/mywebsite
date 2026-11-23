@@ -1,0 +1,131 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/shared/Navbar.astro';
+import Footer from '../components/shared/Footer';
+import { vouchers, voucherCollections, formatHuf } from '../lib/voucherCatalog';
+---
+<Layout title="Ajándékutalvány | Hovorka-Miskolczi Kinga" description="Ajándékutalvány sminktetoválásra és sminktanfolyamra Szegeden. Online fizetés, azonnal nyomtatható utalvány.">
+  <div class="min-h-screen bg-cream-100 text-charcoal-900 overflow-x-hidden antialiased">
+    <Navbar currentPage="ajandekutalvany" />
+    <main class="max-w-6xl mx-auto px-5 pb-24">
+      <p class="text-xs text-charcoal-700 py-8"><a href="/" class="hover:underline">Kezdőlap</a><span class="mx-4">/</span>Ajándékutalvány</p>
+      <div class="grid lg:grid-cols-[1.2fr_.8fr] gap-8 lg:gap-20 items-end mb-12">
+        <div><span class="text-xs tracking-luxury uppercase text-gold-700 font-bold">Ajándék, ami megmarad</span><h1 class="editorial-page-title mt-4">Ajándékozz <em class="text-gold-700">magabiztosságot.</em></h1></div>
+        <p class="text-charcoal-700 leading-relaxed">Válassz utalványt, fizess bankkártyával, és a fizetés után azonnal megkapod a sorszámos, nyomtatható utalványt. Az időpontot a megajándékozott egyezteti Kingával.</p>
+      </div>
+      <p id="shop-notice" role="status" class="bg-cream-200 border-l-4 border-gold-600 px-5 py-4 text-sm mb-10" hidden></p>
+
+      {voucherCollections.map((collection) => (
+        <section class="mb-16" data-collection={collection.id} aria-labelledby={`col-${collection.id}`}>
+          <div class="flex flex-wrap items-end justify-between gap-3 mb-6 border-b border-cream-300 pb-4">
+            <h2 id={`col-${collection.id}`} class="text-3xl sm:text-4xl">{collection.title}</h2>
+            <p class="text-sm text-charcoal-700 max-w-md">{collection.intro}</p>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-6 lg:gap-8">
+            {vouchers.filter((v) => v.collection === collection.id).map((voucher) => (
+              <article class="bg-white border border-cream-300 flex flex-col" data-voucher={voucher.id}>
+                <img src={`/ajandekutalvany/${voucher.image}`} width={voucher.width} height={voucher.height} alt={`Ajándékutalvány – ${voucher.title}, ${formatHuf(voucher.price)}`} loading="lazy" decoding="async" class="w-full h-auto block" />
+                <div class="p-6 flex flex-col flex-1">
+                  <h3 class="text-2xl leading-tight">{voucher.title}</h3>
+                  <p class="text-sm text-charcoal-700 leading-relaxed mt-3 flex-1">{voucher.description}</p>
+                  <p class="text-xs text-charcoal-700 mt-4">Érvényes a vásárlástól számított {voucher.validityMonths} hónapig.{voucher.valueVoucher ? ' Értékutalvány.' : ''}</p>
+                  <div class="flex items-center justify-between gap-4 mt-5">
+                    <p class="text-2xl font-semibold">{formatHuf(voucher.price)}</p>
+                    <button type="button" class="buy bg-charcoal-900 text-white px-5 py-3 uppercase tracking-widest text-xs font-bold disabled:opacity-50" data-buy={voucher.id}>Megveszem</button>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      ))}
+
+      <section class="grid md:grid-cols-3 gap-6 text-sm text-charcoal-700 border-t border-cream-300 pt-10" aria-label="Hogyan működik">
+        <div><strong class="block text-charcoal-900 mb-1">01 · Válaszd ki az utalványt</strong>Kártyával, Apple Pay-jel vagy Google Pay-jel fizetsz a Stripe biztonságos oldalán.</div>
+        <div><strong class="block text-charcoal-900 mb-1">02 · Azonnal megkapod</strong>A fizetés után megjelenik a sorszámos utalvány, amit kinyomtathatsz vagy elmenthetsz.</div>
+        <div><strong class="block text-charcoal-900 mb-1">03 · Időpontegyeztetés</strong>A megajándékozott a sorszámmal hívja Kingát: <a href="tel:+36307094370" class="underline">+36 30 709 4370</a>.</div>
+      </section>
+    </main>
+
+    <dialog id="order-dialog" class="w-[min(560px,calc(100vw-32px))] p-0 bg-white text-charcoal-900 backdrop:bg-black/50">
+      <form id="order-form" method="dialog" class="p-6 sm:p-8" novalidate>
+        <div class="flex items-start justify-between gap-4">
+          <div><span class="text-xs tracking-luxury uppercase text-gold-700 font-bold">Ajándékutalvány</span><h2 id="order-title" class="text-3xl mt-2"></h2><p id="order-price" class="text-lg mt-1"></p></div>
+          <button type="button" id="order-close" class="text-2xl leading-none px-2" aria-label="Bezárás">×</button>
+        </div>
+        <p id="order-error" role="alert" tabindex="-1" hidden class="bg-red-50 text-red-800 p-4 mt-5 text-sm"></p>
+        <div class="grid gap-5 mt-6">
+          <label class="field">Kinek szól? (nem kötelező)<input id="order-recipient" maxlength="80" autocomplete="off" placeholder="Pl. Anna" /></label>
+          <label class="field">Rövid üzenet a megajándékozottnak (nem kötelező)<textarea id="order-message" rows="3" maxlength="300" placeholder="Pl. Boldog karácsonyt!"></textarea></label>
+        </div>
+        <p class="text-xs text-charcoal-700 mt-5 leading-relaxed">A számlázási nevet, címet és e-mail-címet a következő lépésben, a fizetőoldalon kérjük be. A fizetést a Stripe kezeli; a kártyaadatokat mi nem látjuk.</p>
+        <label class="check mt-5"><input id="order-consent" type="checkbox" required /><span>Elolvastam és elfogadom az <a href="/aszf" target="_blank" class="underline">Általános Szerződési Feltételeket</a> és az <a href="/adatvedelem" target="_blank" class="underline">adatkezelési tájékoztatót</a>.</span></label>
+        <button id="order-submit" type="submit" class="mt-7 w-full bg-charcoal-900 text-white px-7 py-4 uppercase tracking-widest text-xs font-bold disabled:opacity-50">Megrendelés fizetési kötelezettséggel →</button>
+      </form>
+    </dialog>
+    <Footer client:visible />
+  </div>
+  <style>.field{display:grid;gap:7px;font-size:13px;color:#403b33}.field input,.field textarea{width:100%;border:1px solid #b8ad9d;background:#fff;padding:12px;color:#292723;min-height:46px}.check{display:flex;gap:12px;font-size:13px;line-height:1.5;color:#403b33}.check input{width:18px;height:18px;flex:none;accent-color:#92703f;margin-top:2px}[hidden]{display:none!important}dialog[open]{margin:auto}</style>
+  <script id="voucher-data" type="application/json" set:html={JSON.stringify(vouchers.map(({ id, title, price }) => ({ id, title, price })))}></script>
+  <script>
+    import { STUDIO_SHOP_URL } from '../lib/studio';
+    type Item = { id: string; title: string; price: number };
+    const items = JSON.parse(document.querySelector<HTMLScriptElement>('#voucher-data')!.textContent || '[]') as Item[];
+    const dialog = document.querySelector<HTMLDialogElement>('#order-dialog')!;
+    const form = document.querySelector<HTMLFormElement>('#order-form')!;
+    const error = document.querySelector<HTMLElement>('#order-error')!;
+    const notice = document.querySelector<HTMLElement>('#shop-notice')!;
+    const submit = document.querySelector<HTMLButtonElement>('#order-submit')!;
+    const huf = new Intl.NumberFormat('hu-HU');
+    let selected: Item | null = null;
+    let idempotencyKey = crypto.randomUUID();
+
+    function say(text: string) { notice.textContent = text; notice.hidden = !text; }
+    if (new URLSearchParams(location.search).get('megszakitva')) say('A fizetés megszakadt, nem terheltünk meg semmit. Bármikor újrakezdheted.');
+
+    // A Stúdió mondja meg, hogy a bolt nyitva van-e, és mely kollekciók láthatók most (pl. a karácsonyi csak ünnepi időszakban).
+    fetch(`${STUDIO_SHOP_URL}/catalog`).then((r) => r.json()).then((data: { open?: boolean; products?: { id: string; collection: string }[] }) => {
+      const visible = new Set((data.products || []).map((p) => p.id));
+      document.querySelectorAll<HTMLElement>('[data-voucher]').forEach((card) => { card.hidden = !visible.has(card.dataset.voucher!); });
+      document.querySelectorAll<HTMLElement>('[data-collection]').forEach((section) => { section.hidden = !section.querySelector('[data-voucher]:not([hidden])'); });
+      if (!data.open) {
+        document.querySelectorAll<HTMLButtonElement>('[data-buy]').forEach((b) => { b.disabled = true; });
+        say('Az online utalványvásárlás hamarosan indul. Addig Kingánál telefonon rendelhetsz: +36 30 709 4370.');
+      }
+    }).catch(() => { /* a Stúdió elérhetetlensége esetén is látszanak az utalványok; a rendelésnél derül ki a hiba */ });
+
+    function fail(message: string) { error.textContent = message; error.hidden = false; error.focus(); }
+    document.querySelectorAll<HTMLButtonElement>('[data-buy]').forEach((button) => button.addEventListener('click', () => {
+      selected = items.find((item) => item.id === button.dataset.buy) || null;
+      if (!selected) return;
+      document.querySelector('#order-title')!.textContent = selected.title;
+      document.querySelector('#order-price')!.textContent = `${huf.format(selected.price)} Ft`;
+      error.hidden = true; idempotencyKey = crypto.randomUUID();
+      dialog.showModal();
+    }));
+    document.querySelector('#order-close')!.addEventListener('click', () => dialog.close());
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault(); error.hidden = true;
+      if (!selected) return;
+      if (!(document.querySelector<HTMLInputElement>('#order-consent')!).checked) return fail('A rendeléshez fogadd el az ÁSZF-et és az adatkezelési tájékoztatót.');
+      submit.disabled = true; submit.textContent = 'Átirányítás a fizetéshez…';
+      try {
+        const response = await fetch(`${STUDIO_SHOP_URL}/checkout`, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            productId: selected.id,
+            recipientName: document.querySelector<HTMLInputElement>('#order-recipient')!.value.trim(),
+            message: document.querySelector<HTMLTextAreaElement>('#order-message')!.value.trim(),
+            consent: true, idempotencyKey,
+          }),
+        });
+        const data = await response.json().catch(() => ({})) as { url?: string; message?: string };
+        if (!response.ok || !data.url) throw new Error(data.message || 'A rendelést most nem sikerült elindítani.');
+        location.assign(data.url);
+      } catch (cause) {
+        fail(cause instanceof Error ? cause.message : 'A rendelést most nem sikerült elindítani.');
+        submit.disabled = false; submit.textContent = 'Megrendelés fizetési kötelezettséggel →';
+      }
+    });
+  </script>
+</Layout>

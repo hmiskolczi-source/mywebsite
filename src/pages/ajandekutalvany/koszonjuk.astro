@@ -1,0 +1,90 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Navbar from '../../components/shared/Navbar.astro';
+import Footer from '../../components/shared/Footer';
+import { vouchers } from '../../lib/voucherCatalog';
+---
+<Layout title="Köszönjük a vásárlást | Hovorka-Miskolczi Kinga" description="Az ajándékutalványod." noindex={true}>
+  <div class="min-h-screen bg-cream-100 text-charcoal-900 overflow-x-hidden antialiased">
+    <div class="no-print"><Navbar currentPage="ajandekutalvany" /></div>
+    <main class="max-w-4xl mx-auto px-5 pb-24 pt-10">
+      <div id="state" role="status" class="text-charcoal-700 no-print">Az utalvány betöltése…</div>
+      <section id="voucher" hidden>
+        <div class="no-print mb-8">
+          <span class="text-gold-700 text-4xl">✓</span>
+          <h1 class="text-4xl sm:text-5xl my-4">Köszönjük a vásárlást!</h1>
+          <p class="text-charcoal-700 leading-relaxed">Lent találod az utalványt a sorszámával. Nyomtasd ki, vagy mentsd el PDF-ként a „Nyomtatás / mentés” gombbal. <strong>Jegyezd fel a sorszámot</strong> – a beváltáshoz erre lesz szükség.</p>
+        </div>
+        <figure class="voucher-card relative">
+          <img id="voucher-image" alt="" class="w-full h-auto block" />
+          <span id="voucher-code" class="voucher-code"></span>
+        </figure>
+        <dl class="grid sm:grid-cols-2 gap-x-8 gap-y-3 mt-8 text-sm">
+          <div><dt class="text-charcoal-700">Utalvány</dt><dd id="v-title" class="font-semibold"></dd></div>
+          <div><dt class="text-charcoal-700">Érték</dt><dd id="v-amount" class="font-semibold"></dd></div>
+          <div><dt class="text-charcoal-700">Sorszám</dt><dd id="v-code" class="font-semibold tracking-wider"></dd></div>
+          <div><dt class="text-charcoal-700">Érvényes</dt><dd id="v-expires" class="font-semibold"></dd></div>
+          <div id="v-recipient-row" hidden><dt class="text-charcoal-700">Kinek szól</dt><dd id="v-recipient" class="font-semibold"></dd></div>
+        </dl>
+        <p class="text-sm text-charcoal-700 mt-6">Beváltás: időpontegyeztetés Kingával a <a href="tel:+36307094370" class="underline">+36 30 709 4370</a> számon, a sorszám megadásával. A részletes feltételeket az <a href="/aszf" class="underline">ÁSZF</a> tartalmazza.</p>
+        <div class="no-print flex flex-wrap gap-4 mt-8">
+          <button type="button" id="print" class="bg-charcoal-900 text-white px-7 py-4 uppercase tracking-widest text-xs font-bold">Nyomtatás / mentés PDF-ként</button>
+          <a href="/" class="px-7 py-4 uppercase tracking-widest text-xs font-bold border border-charcoal-900">Vissza a főoldalra</a>
+        </div>
+      </section>
+    </main>
+    <div class="no-print"><Footer client:visible /></div>
+  </div>
+  <style>
+    [hidden]{display:none!important}
+    .voucher-code{position:absolute;transform:translateY(-50%);font:600 clamp(9px,1.6vw,17px)/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;color:#4a1c1c;white-space:nowrap}
+    @media print{.no-print{display:none!important}body{background:#fff}main{padding:0!important;max-width:none!important}.voucher-code{font-size:15px}@page{size:A4 landscape;margin:12mm}}
+  </style>
+  <script id="voucher-designs" type="application/json" set:html={JSON.stringify(Object.fromEntries(vouchers.map((v) => [v.id, { image: v.image, code: v.code, width: v.width, height: v.height }])))}></script>
+  <script>
+    import { STUDIO_SHOP_URL } from '../../lib/studio';
+    type Design = { image: string; code: { x: number; y: number }; width: number; height: number };
+    type Order = { status?: string; code?: string; title?: string; amount?: number; recipientName?: string; expiresOn?: string; productId?: string; message?: string };
+    const designs = JSON.parse(document.querySelector<HTMLScriptElement>('#voucher-designs')!.textContent || '{}') as Record<string, Design>;
+    const state = document.querySelector<HTMLElement>('#state')!;
+    const sessionId = new URLSearchParams(location.search).get('session_id') || '';
+    const huf = new Intl.NumberFormat('hu-HU');
+    const date = (d: string) => new Intl.DateTimeFormat('hu-HU', { year: 'numeric', month: 'long', day: 'numeric' }).format(new Date(`${d}T12:00:00Z`));
+    const $ = (id: string) => document.querySelector<HTMLElement>(id)!;
+
+    function show(order: Order) {
+      const design = designs[order.productId || ''];
+      if (design) {
+        const img = $('#voucher-image') as HTMLImageElement;
+        img.src = `/ajandekutalvany/${design.image}`; img.width = design.width; img.height = design.height;
+        img.alt = `Ajándékutalvány – ${order.title}`;
+        const code = $('#voucher-code');
+        code.textContent = order.code || '';
+        code.style.left = `${design.code.x + 0.6}%`; code.style.top = `${design.code.y}%`;
+      }
+      $('#v-title').textContent = order.title || '';
+      $('#v-amount').textContent = `${huf.format(order.amount || 0)} Ft`;
+      $('#v-code').textContent = order.code || '';
+      $('#v-expires').textContent = order.expiresOn ? `${date(order.expiresOn)}-ig` : '';
+      if (order.recipientName) { $('#v-recipient').textContent = order.recipientName; $('#v-recipient-row').hidden = false; }
+      state.hidden = true; $('#voucher').hidden = false;
+    }
+
+    async function load(attempt = 0): Promise<void> {
+      if (!/^cs_(test|live)_/.test(sessionId)) { state.textContent = 'Hiányzik a rendelés azonosítója. Ha fizettél, keresd Kingát a +36 30 709 4370 számon.'; return; }
+      try {
+        const response = await fetch(`${STUDIO_SHOP_URL}/order?session_id=${encodeURIComponent(sessionId)}`);
+        const order = await response.json() as Order & { message?: string };
+        if (!response.ok) throw new Error(order.message || 'A rendelés nem található.');
+        if (order.status === 'paid' || order.status === 'redeemed') return show(order);
+        if (order.status === 'cancelled') { state.textContent = 'Ez a rendelés megszakadt, nem történt terhelés. Az utalványt újra megrendelheted.'; return; }
+        if (attempt < 10) { state.textContent = 'A fizetés visszaigazolására várunk…'; setTimeout(() => void load(attempt + 1), 2000); return; }
+        state.textContent = 'A fizetés visszaigazolása késik. Frissítsd az oldalt pár perc múlva; ha nem jelenik meg az utalvány, hívd Kingát: +36 30 709 4370.';
+      } catch (cause) {
+        state.textContent = cause instanceof Error ? cause.message : 'Az utalvány most nem tölthető be. Frissítsd az oldalt pár perc múlva.';
+      }
+    }
+    $('#print').addEventListener('click', () => window.print());
+    void load();
+  </script>
+</Layout>

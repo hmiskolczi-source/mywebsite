@@ -2,7 +2,7 @@
 import { imgProps } from '../../lib/imageOpt';
 
 interface Props {
-  currentPage: 'home' | 'sminktetovalas' | 'sminkkepzes' | 'sminkek' | 'arak' | 'idopont';
+  currentPage: 'home' | 'sminktetovalas' | 'sminkkepzes' | 'sminkek' | 'arak' | 'ajandekutalvany' | 'idopont' | 'jogi';
 }
 
 const { currentPage } = Astro.props;
@@ -16,6 +16,7 @@ const links = [
   { href: '/sminkkepzes', label: 'Sminkiskola', page: 'sminkkepzes' },
   { href: '/sminkek', label: 'Sminkek', page: 'sminkek' },
   { href: '/arak', label: 'Árak', page: 'arak' },
+  { href: '/ajandekutalvany', label: 'Ajándékutalvány', page: 'ajandekutalvany' },
 ] as const;
 ---
 

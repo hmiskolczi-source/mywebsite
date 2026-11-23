@@ -1,5 +1,8 @@
 /** A Kinga Stúdió nyilvános végpontja: ide kerül minden jelentkezés a Megkeresések listába. */
-export const STUDIO_BOOKING_URL = 'https://kinga-studio-live.bianka20010221.workers.dev/api/booking/requests';
+export const STUDIO_ORIGIN = 'https://kinga-studio-live.bianka20010221.workers.dev';
+export const STUDIO_BOOKING_URL = `${STUDIO_ORIGIN}/api/booking/requests`;
+/** Ajándékutalvány-bolt: katalógus, rendelés (Stripe) és rendelésállapot. */
+export const STUDIO_SHOP_URL = `${STUDIO_ORIGIN}/api/shop`;
 
 export type StudioServiceId =
   | 'pmu_consultation' | 'pmu_eyebrows' | 'pmu_eyeliner' | 'pmu_lips' | 'pmu_correction'

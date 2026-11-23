@@ -101,6 +101,15 @@ export default function Footer() {
           </a>
 
           <a
+            href="/aszf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="order-2 hover:text-gold-300 transition-colors cursor-pointer"
+          >
+            ÁSZF
+          </a>
+
+          <a
             href="/impresszum"
             target="_blank"
             rel="noopener noreferrer"

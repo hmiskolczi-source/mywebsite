@@ -12,8 +12,8 @@ import Layout from '../layouts/Layout.astro';
           Adatvédelmi Nyilatkozat
         </h1>
         <p class="text-xs text-charcoal-600 mb-8">
-          (Kapcsolatfelvételi űrlaphoz)<br />
-          Hatályos: 2026. július 3. napjától
+          (Kapcsolatfelvételi űrlaphoz és ajándékutalvány-vásárláshoz)<br />
+          Hatályos: 2026. … napjától
         </p>
 
         <div class="text-sm sm:text-base text-charcoal-700/80 font-light leading-relaxed space-y-8">
@@ -74,6 +74,38 @@ import Layout from '../layouts/Layout.astro';
                 </tbody>
               </table>
             </div>
+
+            <h3 class="font-serif-lux text-xl font-bold text-charcoal-900 mt-8 mb-3">Ajándékutalvány vásárlása</h3>
+            <p class="mb-4">Ajándékutalvány online vásárlásakor az alábbi adatokat kezelem. A megadásuk a vásárlás feltétele.</p>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs border-collapse border border-charcoal-300">
+                <thead>
+                  <tr class="bg-charcoal-100">
+                    <th class="border border-charcoal-300 p-3 text-left font-bold">Kezelt adat</th>
+                    <th class="border border-charcoal-300 p-3 text-left font-bold">Az adatkezelés célja</th>
+                    <th class="border border-charcoal-300 p-3 text-left font-bold">Jogalap és időtartam</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="border border-charcoal-300 p-3 font-bold">Vásárló neve, e-mail-címe, számlázási címe</td>
+                    <td class="border border-charcoal-300 p-3">A vásárlás teljesítése, kapcsolattartás, számla kiállítása.</td>
+                    <td class="border border-charcoal-300 p-3">Szerződés teljesítése (GDPR 6. cikk (1) b) pont); a számlával összefüggő adatoknál jogi kötelezettség (GDPR 6. cikk (1) c) pont, a számviteli törvény alapján 8 évig).</td>
+                  </tr>
+                  <tr>
+                    <td class="border border-charcoal-300 p-3 font-bold">A megajándékozott neve, üzenet (ha megadja)</td>
+                    <td class="border border-charcoal-300 p-3">Az utalvány személyre szabása.</td>
+                    <td class="border border-charcoal-300 p-3">Szerződés teljesítése; az utalvány beváltásáig, illetve lejárata után 1 évig.</td>
+                  </tr>
+                  <tr>
+                    <td class="border border-charcoal-300 p-3 font-bold">Utalvány sorszáma, értéke, vásárlás és beváltás ideje</td>
+                    <td class="border border-charcoal-300 p-3">Az utalvány érvényességének ellenőrzése, beváltás nyilvántartása.</td>
+                    <td class="border border-charcoal-300 p-3">Szerződés teljesítése és jogi kötelezettség; 8 évig.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="mt-4">A bankkártyaadatokat nem látom és nem tárolom: a fizetést a Stripe Payments Europe Ltd. bonyolítja, a saját adatkezelési tájékoztatója szerint.</p>
           </div>
 
           <div>
@@ -95,6 +127,9 @@ import Layout from '../layouts/Layout.astro';
                   <li>Vercel Inc.: a weboldal tárhelyszolgáltatója</li>
                   <li>Web3Forms: a kapcsolatfelvételi űrlapok tartalmának e-mailben történő továbbítása</li>
                   <li>Google Ireland Ltd. (Gmail): a beérkező megkeresések fogadására szolgáló e-mail fiók</li>
+                  <li>Stripe Payments Europe Ltd. (Írország): az ajándékutalványok online fizetése</li>
+                  <li>Billingo Technologies Zrt.: a számlák kiállítása és megküldése</li>
+                  <li>Cloudflare, Inc.: a megkeresések és az utalványrendelések nyilvántartását végző rendszer (Kinga Stúdió) üzemeltetése</li>
                 </ul>
               </li>
               <li>
