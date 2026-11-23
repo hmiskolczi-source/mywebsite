@@ -55,7 +55,7 @@ import { vouchers, voucherCollections, formatHuf } from '../lib/voucherCatalog';
         </div>
         <p id="order-error" role="alert" tabindex="-1" hidden class="bg-red-50 text-red-800 p-4 mt-5 text-sm"></p>
         <div class="grid gap-5 mt-6">
-          <label class="field">Kinek szól? (nem kötelező)<input id="order-recipient" maxlength="80" autocomplete="off" placeholder="Pl. Anna" /></label>
+          <label class="field">Kinek szól? A megajándékozott neve *<input id="order-recipient" maxlength="80" autocomplete="off" required aria-describedby="order-recipient-hint" placeholder="Pl. Kovács Anna" /><span id="order-recipient-hint" class="text-xs text-charcoal-700">Az utalvány névre szól – ez a név kerül az utalványra.</span></label>
           <label class="field">Rövid üzenet a megajándékozottnak (nem kötelező)<textarea id="order-message" rows="3" maxlength="300" placeholder="Pl. Boldog karácsonyt!"></textarea></label>
         </div>
         <p class="text-xs text-charcoal-700 mt-5 leading-relaxed">A számlázási nevet, címet és e-mail-címet a következő lépésben, a fizetőoldalon kérjük be. A fizetést a Stripe kezeli; a kártyaadatokat mi nem látjuk.</p>
@@ -107,6 +107,9 @@ import { vouchers, voucherCollections, formatHuf } from '../lib/voucherCatalog';
     form.addEventListener('submit', async (event) => {
       event.preventDefault(); error.hidden = true;
       if (!selected) return;
+      const recipientInput = document.querySelector<HTMLInputElement>('#order-recipient')!;
+      if (recipientInput.value.trim().length < 2) { recipientInput.setAttribute('aria-invalid', 'true'); return fail('Add meg, kinek szól az utalvány (a megajándékozott nevét).'); }
+      recipientInput.removeAttribute('aria-invalid');
       if (!(document.querySelector<HTMLInputElement>('#order-consent')!).checked) return fail('A rendeléshez fogadd el az ÁSZF-et és az adatkezelési tájékoztatót.');
       submit.disabled = true; submit.textContent = 'Átirányítás a fizetéshez…';
       try {

@@ -13,22 +13,23 @@ import { vouchers } from '../../lib/voucherCatalog';
         <div class="no-print mb-8">
           <span class="text-gold-700 text-4xl">✓</span>
           <h1 class="text-4xl sm:text-5xl my-4">Köszönjük a vásárlást!</h1>
-          <p class="text-charcoal-700 leading-relaxed">Lent találod az utalványt a sorszámával. Nyomtasd ki, vagy mentsd el PDF-ként a „Nyomtatás / mentés” gombbal. <strong>Jegyezd fel a sorszámot</strong> – a beváltáshoz erre lesz szükség.</p>
+          <p class="text-charcoal-700 leading-relaxed">Lent találod a névre szóló utalványt a sorszámával. A nyomtatható PDF-et e-mailben is elküldtük; innen is letöltheted. <strong>Jegyezd fel a sorszámot</strong> – a beváltáshoz erre lesz szükség.</p>
         </div>
         <figure class="voucher-card relative">
           <img id="voucher-image" alt="" class="w-full h-auto block" />
           <span id="voucher-code" class="voucher-code"></span>
         </figure>
         <dl class="grid sm:grid-cols-2 gap-x-8 gap-y-3 mt-8 text-sm">
+          <div id="v-recipient-row" hidden><dt class="text-charcoal-700">Kinek szól</dt><dd id="v-recipient" class="font-semibold"></dd></div>
           <div><dt class="text-charcoal-700">Utalvány</dt><dd id="v-title" class="font-semibold"></dd></div>
           <div><dt class="text-charcoal-700">Érték</dt><dd id="v-amount" class="font-semibold"></dd></div>
           <div><dt class="text-charcoal-700">Sorszám</dt><dd id="v-code" class="font-semibold tracking-wider"></dd></div>
           <div><dt class="text-charcoal-700">Érvényes</dt><dd id="v-expires" class="font-semibold"></dd></div>
-          <div id="v-recipient-row" hidden><dt class="text-charcoal-700">Kinek szól</dt><dd id="v-recipient" class="font-semibold"></dd></div>
         </dl>
         <p class="text-sm text-charcoal-700 mt-6">Beváltás: időpontegyeztetés Kingával a <a href="tel:+36307094370" class="underline">+36 30 709 4370</a> számon, a sorszám megadásával. A részletes feltételeket az <a href="/aszf" class="underline">ÁSZF</a> tartalmazza.</p>
         <div class="no-print flex flex-wrap gap-4 mt-8">
-          <button type="button" id="print" class="bg-charcoal-900 text-white px-7 py-4 uppercase tracking-widest text-xs font-bold">Nyomtatás / mentés PDF-ként</button>
+          <a id="pdf" href="#" class="bg-charcoal-900 text-white px-7 py-4 uppercase tracking-widest text-xs font-bold">Utalvány letöltése (PDF)</a>
+          <button type="button" id="print" class="px-7 py-4 uppercase tracking-widest text-xs font-bold border border-charcoal-900">Nyomtatás</button>
           <a href="/" class="px-7 py-4 uppercase tracking-widest text-xs font-bold border border-charcoal-900">Vissza a főoldalra</a>
         </div>
       </section>
@@ -67,6 +68,9 @@ import { vouchers } from '../../lib/voucherCatalog';
       $('#v-code').textContent = order.code || '';
       $('#v-expires').textContent = order.expiresOn ? `${date(order.expiresOn).replace(/\.$/, '')}-ig` : '';
       if (order.recipientName) { $('#v-recipient').textContent = order.recipientName; $('#v-recipient-row').hidden = false; }
+      const pdf = $('#pdf') as HTMLAnchorElement;
+      pdf.href = `${STUDIO_SHOP_URL}/voucher-pdf?session_id=${encodeURIComponent(sessionId)}`;
+      pdf.download = `ajandekutalvany-${order.code || ''}.pdf`;
       state.hidden = true; $('#voucher').hidden = false;
     }
 

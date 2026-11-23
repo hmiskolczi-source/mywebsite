@@ -30,9 +30,9 @@ import Layout from '../layouts/Layout.astro';
           <div>
             <h2 class="font-serif-lux text-2xl font-bold text-charcoal-900 mb-4">3. A rendelés menete</h2>
             <ol class="space-y-2 list-decimal list-inside">
-              <li>Az Ajándékutalvány oldalon kiválasztja az utalványt, és (nem kötelezően) megadja a megajándékozott nevét és egy rövid üzenetet.</li>
+              <li>Az Ajándékutalvány oldalon kiválasztja az utalványt, megadja a megajándékozott nevét (kötelező, mert az utalvány névre szól), és – nem kötelezően – egy rövid üzenetet.</li>
               <li>Az ÁSZF és az adatkezelési tájékoztató elfogadása után a „Megrendelés fizetési kötelezettséggel” gombbal a Stripe biztonságos fizetőoldalára jut, ahol megadja a számlázási adatait és fizet. A fizetés elküldése előtt az adatok bármikor javíthatók, a folyamat a fizetőoldal elhagyásával megszakítható.</li>
-              <li>A szerződés a sikeres fizetéssel jön létre. Ezt követően a weboldalon azonnal megjelenik a sorszámos utalvány, amely kinyomtatható vagy elmenthető, és az utalvány adatait e-mailben is megküldjük a megadott címre.</li>
+              <li>A szerződés a sikeres fizetéssel jön létre. Ezt követően a weboldalon azonnal megjelenik a megajándékozott nevére szóló, egyedi sorszámmal ellátott utalvány, és a nyomtatható utalványt PDF-ben e-mailben is megküldjük a megadott címre.</li>
             </ol>
           </div>
 
@@ -46,10 +46,11 @@ import Layout from '../layouts/Layout.astro';
             <ul class="space-y-2 list-disc list-inside">
               <li>Az utalvány a vásárlás napjától számított, az utalványon feltüntetett ideig (6, illetve a 100 órás sminktanfolyamnál 12 hónapig) érvényes. A lejárat pontos dátuma a vásárlás után megjelenik.</li>
               <li>A beváltáshoz időpontot kell egyeztetni a +36 30 709 4370 telefonszámon, a sorszám megadásával. Az utalványt a szolgáltatás igénybevételekor be kell mutatni (nyomtatva vagy telefonon).</li>
-              <li>Az utalvány egyszer váltható be. Az utalvány bemutatóra szól, átruházható; az utalványt elsőként bemutató személy jogosult a beváltására.</li>
+              <li>Minden utalvány egyedi, meg nem ismétlődő sorszámot kap, és egyszer váltható be.</li>
+              <li>Az utalvány névre szól: a rajta feltüntetett személy jogosult a beváltására. A név a beváltás előtt, a vásárló kérésére (e-mailben, a sorszám megadásával) egy alkalommal díjmentesen módosítható; ilyenkor a sorszám és a lejárat nem változik.</li>
               <li>Értékutalvány esetén, ha a választott szolgáltatás ára magasabb, a különbözetet a helyszínen kell kiegyenlíteni. Ha alacsonyabb, a fennmaradó érték az utalvány érvényességi idején belül egy következő alkalommal, bármelyik szolgáltatásra felhasználható; készpénzben nem fizethető ki.</li>
               <li>Az utalvány készpénzre nem váltható. Elvesztéséért, ellopásáért a szolgáltató nem felel; a sorszám ismeretében a szolgáltató ellenőrzi az utalvány érvényességét.</li>
-              <li>A sminktetoválás előtt egészségügyi szűrés történik. Ha az ügyfél egészségi állapota miatt a kezelés nem végezhető el, az utalvány az érvényességi idején belül, ugyanabban az értékben más szolgáltatásra (például sminkre vagy sminktanfolyamra) váltható be, vagy átadható más személynek.</li>
+              <li>A sminktetoválás előtt egészségügyi szűrés történik. Ha az ügyfél egészségi állapota miatt a kezelés nem végezhető el, az utalvány az érvényességi idején belül, ugyanabban az értékben más szolgáltatásra (például sminkre vagy sminktanfolyamra) váltható be, vagy más személy nevére írható át.</li>
             </ul>
           </div>
 
