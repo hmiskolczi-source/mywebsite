@@ -1,0 +1,54 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/shared/Navbar.astro';
+import Footer from '../components/shared/Footer';
+// Online elállási funkció: 45/2014. (II. 26.) Korm. rendelet 22. § (1a)–(1c).
+---
+<Layout title="Elállás a szerződéstől | Hovorka-Miskolczi Kinga" description="Online elállási nyilatkozat ajándékutalvány vásárlásához.">
+  <div class="min-h-screen bg-cream-100 text-charcoal-900 overflow-x-hidden antialiased">
+    <Navbar currentPage="ajandekutalvany" />
+    <main class="max-w-2xl mx-auto px-5 pb-24 pt-10">
+      <h1 class="text-4xl sm:text-5xl mb-5">Elállás a szerződéstől</h1>
+      <p class="text-charcoal-700 leading-relaxed mb-8">A weboldalon vásárolt ajándékutalványtól a szerződéskötéstől számított 14 napon belül, indokolás nélkül elállhatsz. Töltsd ki az alábbi nyilatkozatot; a beérkezéséről azonnal e-mailes elismervényt küldünk. A részleteket az <a href="/aszf" class="underline">ÁSZF</a>, az adatok kezelését az <a href="/adatvedelem" class="underline">adatkezelési tájékoztató</a> tartalmazza.</p>
+      <form id="withdraw-form" class="bg-white border border-cream-300 p-6 sm:p-8 grid gap-5" novalidate>
+        <p id="w-error" role="alert" tabindex="-1" hidden class="bg-red-50 text-red-800 p-4 text-sm"></p>
+        <label class="field">Név *<input id="w-name" maxlength="120" autocomplete="name" required /></label>
+        <label class="field">E-mail-cím *<input id="w-email" type="email" maxlength="254" autocomplete="email" required aria-describedby="w-email-hint" /><span id="w-email-hint" class="text-xs text-charcoal-700">Ide küldjük az elismervényt. Lehetőleg a vásárláskor megadott címet írd be.</span></label>
+        <label class="field">Az utalvány sorszáma *<input id="w-code" maxlength="40" autocomplete="off" required placeholder="KM-XXXX-XXXX" /><span class="text-xs text-charcoal-700">A sorszámot az utalványon és a visszaigazoló e-mailben találod.</span></label>
+        <p class="text-sm leading-relaxed border-l-4 border-gold-600 bg-cream-200 px-4 py-3">Kijelentem, hogy elállok a fenti sorszámú ajándékutalvány megvásárlására kötött szerződéstől.</p>
+        <button id="w-submit" type="submit" class="bg-charcoal-900 text-white px-7 py-4 uppercase tracking-widest text-xs font-bold disabled:opacity-50">Elállás megerősítése</button>
+      </form>
+      <section id="w-done" role="status" tabindex="-1" hidden class="bg-white border border-cream-300 p-6 sm:p-8">
+        <h2 class="text-3xl mb-3">Az elállásodat megkaptuk</h2>
+        <p id="w-receipt" class="text-charcoal-700 leading-relaxed"></p>
+      </section>
+    </main>
+    <Footer client:visible />
+  </div>
+  <style>.field{display:grid;gap:7px;font-size:13px;color:#403b33}.field input{width:100%;border:1px solid #b8ad9d;background:#fff;padding:12px;color:#292723;min-height:46px}[hidden]{display:none!important}</style>
+  <script>
+    import { STUDIO_SHOP_URL } from '../lib/studio';
+    const form = document.querySelector<HTMLFormElement>('#withdraw-form')!;
+    const error = document.querySelector<HTMLElement>('#w-error')!;
+    const submit = document.querySelector<HTMLButtonElement>('#w-submit')!;
+    const value = (id: string) => document.querySelector<HTMLInputElement>(id)!.value.trim();
+    const idempotencyKey = crypto.randomUUID();
+    function fail(message: string) { error.textContent = message; error.hidden = false; error.focus(); }
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault(); error.hidden = true;
+      if (value('#w-name').length < 2 || !/^\S+@\S+\.\S+$/.test(value('#w-email')) || value('#w-code').length < 4) return fail('Add meg a neved, az e-mail-címed és az utalvány sorszámát.');
+      submit.disabled = true; submit.textContent = 'Küldés…';
+      try {
+        const response = await fetch(`${STUDIO_SHOP_URL}/withdraw`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: value('#w-name'), email: value('#w-email'), code: value('#w-code'), idempotencyKey }) });
+        const data = await response.json().catch(() => ({})) as { receivedAt?: string; mailSent?: boolean; message?: string };
+        if (!response.ok || !data.receivedAt) throw new Error(data.message || 'A nyilatkozatot most nem sikerült elküldeni.');
+        document.querySelector('#w-receipt')!.textContent = `A nyilatkozat beérkezett: ${data.receivedAt}. ` + (data.mailSent ? 'Az elismervényt elküldtük a megadott e-mail-címre.' : 'Az elismervény e-mailje most nem ment ki; kérjük, mentsd el ezt az oldalt, vagy írj a hmiskolczi@gmail.com címre.');
+        form.hidden = true;
+        const done = document.querySelector<HTMLElement>('#w-done')!; done.hidden = false; done.focus();
+      } catch (cause) {
+        fail(`${cause instanceof Error ? cause.message : 'Hiba történt.'} Elállásodat e-mailben is jelezheted: hmiskolczi@gmail.com`);
+        submit.disabled = false; submit.textContent = 'Elállás megerősítése';
+      }
+    });
+  </script>
+</Layout>
