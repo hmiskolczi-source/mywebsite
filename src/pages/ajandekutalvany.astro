@@ -60,6 +60,7 @@ import { vouchers, voucherCollections, formatHuf } from '../lib/voucherCatalog';
         </div>
         <p class="text-xs text-charcoal-700 mt-5 leading-relaxed">A számlázási nevet, címet és e-mail-címet a következő lépésben, a fizetőoldalon kérjük be. A fizetést a Stripe kezeli; a kártyaadatokat mi nem látjuk.</p>
         <label class="check mt-5"><input id="order-consent" type="checkbox" required /><span>Elolvastam és elfogadom az <a href="/aszf" target="_blank" class="underline">Általános Szerződési Feltételeket</a> és az <a href="/adatvedelem" target="_blank" class="underline">adatkezelési tájékoztatót</a>.</span></label>
+        <label class="check mt-4"><input id="order-private" type="checkbox" required /><span>Kijelentem, hogy magánszemélyként, nem cég vagy vállalkozás nevében, és nem céges kártyával vásárolok.</span></label>
         <button id="order-submit" type="submit" class="mt-7 w-full bg-charcoal-900 text-white px-7 py-4 uppercase tracking-widest text-xs font-bold disabled:opacity-50">Megrendelés fizetési kötelezettséggel →</button>
       </form>
     </dialog>
@@ -111,6 +112,7 @@ import { vouchers, voucherCollections, formatHuf } from '../lib/voucherCatalog';
       if (recipientInput.value.trim().length < 2) { recipientInput.setAttribute('aria-invalid', 'true'); return fail('Add meg, kinek szól az utalvány (a megajándékozott nevét).'); }
       recipientInput.removeAttribute('aria-invalid');
       if (!(document.querySelector<HTMLInputElement>('#order-consent')!).checked) return fail('A rendeléshez fogadd el az ÁSZF-et és az adatkezelési tájékoztatót.');
+      if (!(document.querySelector<HTMLInputElement>('#order-private')!).checked) return fail('Utalványt csak magánszemély vásárolhat. Jelöld be a nyilatkozatot.');
       submit.disabled = true; submit.textContent = 'Átirányítás a fizetéshez…';
       try {
         const response = await fetch(`${STUDIO_SHOP_URL}/checkout`, {
@@ -119,7 +121,7 @@ import { vouchers, voucherCollections, formatHuf } from '../lib/voucherCatalog';
             productId: selected.id,
             recipientName: document.querySelector<HTMLInputElement>('#order-recipient')!.value.trim(),
             message: document.querySelector<HTMLTextAreaElement>('#order-message')!.value.trim(),
-            consent: true, idempotencyKey,
+            consent: true, privateBuyer: true, idempotencyKey,
           }),
         });
         const data = await response.json().catch(() => ({})) as { url?: string; message?: string };
